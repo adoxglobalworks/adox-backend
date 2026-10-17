@@ -33,6 +33,7 @@
                                 <th>Capability Name</th>
                                 <th>Slug</th>
                                 <th>Status</th>
+                                <th>Frontend</th>
                                 <th>Type</th>
                                 <th>Sort Order</th>
                                 <th>Updated At</th>
@@ -54,7 +55,7 @@
             processing: true,
             serverSide: false,
             ajax: '{{ route("admin.capabilities.index") }}',
-            order: [[4, 'asc']], // Order by Sort Order ascending
+            order: [[6, 'asc']], // Order by Sort Order ascending
             columns: [
                 {
                     data: 'featured_image',
@@ -75,6 +76,16 @@
                     render: function(data) {
                         let badge = data ? 'success' : 'secondary';
                         let text = data ? 'ACTIVE' : 'INACTIVE';
+                        return `<span class="badge badge-${badge} px-2 py-1">${text}</span>`;
+                    }
+                },
+                {
+                    data: 'show_in_frontend',
+                    name: 'show_in_frontend',
+                    className: 'align-middle text-center',
+                    render: function(data) {
+                        let badge = data ? 'info' : 'secondary';
+                        let text = data ? 'YES' : 'NO';
                         return `<span class="badge badge-${badge} px-2 py-1">${text}</span>`;
                     }
                 },

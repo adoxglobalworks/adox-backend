@@ -88,25 +88,35 @@
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="col-md-4 form-group">
+                                <div class="col-md-3 form-group">
                                     <label for="sort_order">Sort Order</label>
                                     <input type="number" name="sort_order" id="sort_order" class="form-control" value="{{ old('sort_order', $capability->sort_order ?? 0) }}">
                                 </div>
-                                <div class="col-md-4 form-group">
-                                    <label>Status</label>
-                                    <div class="custom-control custom-switch mt-2">
-                                        <input type="checkbox" name="status" value="1" class="custom-control-input" id="status" 
-                                               {{ old('status', $capability->status ?? true) ? 'checked' : '' }}>
-                                        <label class="custom-control-label" for="status">Active Status</label>
-                                    </div>
-                                </div>
-                                <div class="col-md-4 form-group">
+                                <div class="col-md-3 form-group">
                                     <label for="capability_type">Capability Type <span class="text-danger">*</span></label>
                                     <select name="capability_type" id="capability_type" class="form-control" required>
                                         <option value="" disabled {{ !isset($capability) || !$capability->capability_type ? 'selected' : '' }}>Select Type</option>
                                         <option value="Corporate" {{ old('capability_type', $capability->capability_type ?? '') === 'Corporate' ? 'selected' : '' }}>Corporate</option>
                                         <option value="Personal" {{ old('capability_type', $capability->capability_type ?? '') === 'Personal' ? 'selected' : '' }}>Personal</option>
                                     </select>
+                                </div>
+                                <div class="col-md-3 form-group">
+                                    <label>Status</label>
+                                    <div class="custom-control custom-switch mt-2">
+                                        <input type="hidden" name="status" value="0">
+                                        <input type="checkbox" name="status" value="1" class="custom-control-input" id="status" 
+                                               {{ old('status', $capability->status ?? true) ? 'checked' : '' }}>
+                                        <label class="custom-control-label" for="status">Active Status</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 form-group">
+                                    <label>Show in Frontend</label>
+                                    <div class="custom-control custom-switch mt-2">
+                                        <input type="hidden" name="show_in_frontend" value="0">
+                                        <input type="checkbox" name="show_in_frontend" value="1" class="custom-control-input" id="show_in_frontend" 
+                                               {{ old('show_in_frontend', $capability->show_in_frontend ?? true) ? 'checked' : '' }}>
+                                        <label class="custom-control-label" for="show_in_frontend">Show in Frontend</label>
+                                    </div>
                                 </div>
                             </div>
                             <hr>

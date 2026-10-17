@@ -24,13 +24,14 @@ class CapabilityController extends BaseController
      */
     public function index(Request $request)
     {
-        if ($request->ajax()) {
+        if ($request->ajax() || $request->wantsJson()) {
             $capabilities = Capability::select([
                 'id',
                 'featured_image',
                 'name',
                 'slug',
                 'status',
+                'show_in_frontend',
                 'capability_type',
                 'sort_order',
                 'updated_at'

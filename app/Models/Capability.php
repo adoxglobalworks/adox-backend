@@ -30,12 +30,14 @@ class Capability extends Model
         'og_image',
         'schema_json',
         'status',
+        'show_in_frontend',
         'capability_type',
         'sort_order'
     ];
 
     protected $casts = [
         'status' => 'boolean',
+        'show_in_frontend' => 'boolean',
         'schema_json' => 'array',
     ];
 
@@ -90,6 +92,14 @@ class Capability extends Model
     public function scopeActive($query)
     {
         return $query->where('status', true);
+    }
+
+    /**
+     * Scope for capabilities visible in frontend.
+     */
+    public function scopeShowInFrontend($query)
+    {
+        return $query->where('show_in_frontend', true);
     }
 
     /**

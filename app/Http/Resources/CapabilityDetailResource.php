@@ -25,6 +25,7 @@ class CapabilityDetailResource extends JsonResource
                 'main_heading'      => $this->main_heading,
                 'overview'       => $this->overview,
                 'capability_type'   => $this->capability_type,
+                'show_in_frontend'  => (bool)$this->show_in_frontend,
             ],
             
             'challenges' => CapabilityChallengeResource::collection($this->challenges),

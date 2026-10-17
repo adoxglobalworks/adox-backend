@@ -42,6 +42,7 @@ class SaveCapabilityRequest extends FormRequest
             'schema_json' => 'nullable|string',
 
             'status' => 'nullable',
+            'show_in_frontend' => 'nullable',
             'capability_type' => 'required|string|in:Corporate,Personal',
             'sort_order' => 'nullable|integer',
 

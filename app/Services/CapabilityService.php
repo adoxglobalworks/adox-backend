@@ -32,7 +32,7 @@ class CapabilityService
         $cacheKey = 'capabilities_list_' . md5(serialize($filters));
 
         return Cache::remember($cacheKey, now()->addHours(24), function () use ($filters) {
-            $query = Capability::active();
+            $query = Capability::active()->showInFrontend();
 
             if (!empty($filters['type'])) {
                 $query->where('capability_type', $filters['type']);
@@ -122,6 +122,11 @@ class CapabilityService
 
             // Status checkbox standard check
             $data['status'] = (bool)($data['status'] ?? false);
+            if (array_key_exists('show_in_frontend', $data)) {
+                $data['show_in_frontend'] = (bool)$data['show_in_frontend'];
+            } elseif (!$capability) {
+                $data['show_in_frontend'] = true;
+            }
             $data['sort_order'] = (int)($data['sort_order'] ?? 0);
 
             // Update or Create Capability

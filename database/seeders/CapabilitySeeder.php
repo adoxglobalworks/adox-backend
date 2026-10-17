@@ -614,6 +614,7 @@ SVG;
                     ],
 
                     'status'            => true,
+                    'show_in_frontend'  => true,
                     'sort_order'        => $index + 1
                 ]
             );

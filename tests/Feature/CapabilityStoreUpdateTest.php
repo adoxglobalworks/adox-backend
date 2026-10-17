@@ -191,4 +191,81 @@ class CapabilityStoreUpdateTest extends TestCase
             'button_url' => 'API Button URL'
         ]);
     }
+
+    public function test_capability_defaults_show_in_frontend_to_true(): void
+    {
+        $user = User::factory()->create();
+
+        $data = [
+            'name' => 'Default Frontend Capability',
+            'slug' => 'default-frontend-capability',
+            'status' => 1,
+            'capability_type' => 'Corporate',
+        ];
+
+        $response = $this->actingAs($user)->post(route('admin.capabilities.store'), $data);
+
+        $response->assertRedirect(route('admin.capabilities.index'));
+
+        $capability = Capability::where('slug', 'default-frontend-capability')->first();
+        $this->assertNotNull($capability);
+        $this->assertTrue($capability->show_in_frontend);
+    }
+
+    public function test_capability_can_be_stored_and_updated_with_show_in_frontend_false(): void
+    {
+        $user = User::factory()->create();
+
+        $data = [
+            'name' => 'Hidden Frontend Capability',
+            'slug' => 'hidden-frontend-capability',
+            'status' => 1,
+            'show_in_frontend' => 0,
+            'capability_type' => 'Corporate',
+        ];
+
+        $response = $this->actingAs($user)->post(route('admin.capabilities.store'), $data);
+
+        $response->assertRedirect(route('admin.capabilities.index'));
+
+        $capability = Capability::where('slug', 'hidden-frontend-capability')->first();
+        $this->assertNotNull($capability);
+        $this->assertFalse($capability->show_in_frontend);
+
+        // Update to show in frontend = 1
+        $updateData = [
+            'name' => 'Hidden Frontend Capability',
+            'slug' => 'hidden-frontend-capability',
+            'status' => 1,
+            'show_in_frontend' => 1,
+            'capability_type' => 'Corporate',
+        ];
+
+        $updateResponse = $this->actingAs($user)->put(route('admin.capabilities.update', $capability), $updateData);
+        $updateResponse->assertRedirect(route('admin.capabilities.index'));
+
+        $capability->refresh();
+        $this->assertTrue($capability->show_in_frontend);
+    }
+
+    public function test_admin_capabilities_index_ajax_returns_show_in_frontend(): void
+    {
+        $user = User::factory()->create();
+
+        Capability::create([
+            'name' => 'Test Visible Cap',
+            'slug' => 'test-visible-cap',
+            'status' => true,
+            'show_in_frontend' => true,
+            'capability_type' => 'Corporate'
+        ]);
+
+        $response = $this->actingAs($user)->getJson(route('admin.capabilities.index'));
+
+        $response->assertOk();
+        $response->assertJsonFragment([
+            'slug' => 'test-visible-cap',
+            'show_in_frontend' => true,
+        ]);
+    }
 }

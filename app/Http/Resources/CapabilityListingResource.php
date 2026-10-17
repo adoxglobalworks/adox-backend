@@ -22,6 +22,7 @@ class CapabilityListingResource extends JsonResource
             'url'               => $this->url,
             'sort_order'        => $this->sort_order,
             'capability_type'   => $this->capability_type,
+            'show_in_frontend'  => (bool)$this->show_in_frontend,
             'menu_heading' => $this->hero_title,
             'menu_sub_heading' => $this->hero_subtitle,
         ];
