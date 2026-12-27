@@ -2,7 +2,7 @@
 <html>
 <head>
     <meta charset="utf-8">
-    <title>Inquiry Received - CRI</title>
+    <title>Inquiry Received - {{ config('app.name', 'Adox Global') }}</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -37,12 +37,12 @@
 </head>
 <body>
     <div class="container">
-        <h2>Thank You for Contacting CRI</h2>
+        <h2>Thank You for Contacting {{ config('app.name', 'Adox Global') }}</h2>
         <p>Dear {{ $first_name }} {{ $last_name }},</p>
         
         <p>Thank you for reaching out to us. We have received your inquiry and our team is reviewing it. We will get back to you as soon as possible.</p>
         
-        <p>Best regards,<br><strong>CRI Team</strong></p>
+        <p>Best regards,<br><strong>{{ config('app.name', 'Adox Global') }} Team</strong></p>
 
         <div class="footer">
             This is an automated response. Please do not reply directly to this email.

@@ -53,7 +53,7 @@
                         <div class="col-md-6 form-group">
                             <label for="button_url">Button URL / Link</label>
                             <input type="text" name="button_url" id="button_url" class="form-control @error('button_url') is-invalid @enderror" 
-                                   value="{{ old('button_url', $resource->button_url ?? '') }}" placeholder="e.g. https://support.crisecure.com">
+                                   value="{{ old('button_url', $resource->button_url ?? '') }}" placeholder="e.g. https://adoxglobal.com">
                             @error('button_url')
                                 <span class="invalid-feedback">{{ $message }}</span>
                             @enderror

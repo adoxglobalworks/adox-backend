@@ -10,6 +10,8 @@ class CareerApplication extends Model
 {
     protected $fillable = [
         'career_id',
+        'role',
+        'experience',
         'full_name',
         'email',
         'phone',
@@ -17,7 +19,13 @@ class CareerApplication extends Model
         'cover_letter',
         'linkedin_url',
         'portfolio_url',
-        'status'
+        'consent_given',
+        'source',
+        'status',
+    ];
+
+    protected $casts = [
+        'consent_given' => 'boolean',
     ];
 
     protected $appends = ['resume_url'];

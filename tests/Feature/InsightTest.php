@@ -26,7 +26,7 @@ class InsightTest extends TestCase
             'email' => 'admin@example.com'
         ]);
 
-        $this->withoutMiddleware(\Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class);
+        $this->withoutMiddleware(\Illuminate\Foundation\Http\Middleware\PreventRequestForgery::class);
     }
 
     /**

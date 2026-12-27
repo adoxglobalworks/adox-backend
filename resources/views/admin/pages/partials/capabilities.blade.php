@@ -19,7 +19,7 @@
                 <a class="nav-link" id="tab-cta" data-toggle="tab" href="#panel-cta" role="tab">Contact CTA</a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" id="tab-more-cri" data-toggle="tab" href="#panel-more-cri" role="tab">More About CRI</a>
+                <a class="nav-link" id="tab-more-cri" data-toggle="tab" href="#panel-more-cri" role="tab">More About Adox</a>
             </li>
             <li class="nav-item">
                 <a class="nav-link" id="tab-faqs" data-toggle="tab" href="#panel-faqs" role="tab">FAQs</a>
@@ -95,7 +95,7 @@
                 @endif
             </div>
 
-            <!-- 3. More About CRI Tab -->
+            <!-- 3. More About Adox Tab -->
             <div class="tab-pane fade" id="panel-more-cri" role="tabpanel">
                 @if($moreCriSec)
                 <form action="{{ route('admin.pages.sections.update', [$page->id, $moreCriSec->id]) }}" method="POST" class="mb-5 border-bottom pb-4">
@@ -234,7 +234,7 @@
      MODALS FOR AJAX CRUD OPERATIONS
      ============================================== -->
 
-<!-- More About CRI Modal -->
+<!-- More About Adox Modal -->
 <div class="modal fade" id="moreAboutCriModal" tabindex="-1" role="dialog" aria-hidden="true">
     <div class="modal-dialog" role="document">
         <form id="moreAboutCriForm" onsubmit="submitSectionItem(event, {{ $moreCriSec->id ?? 0 }}, 'moreCriList', 'moreAboutCriModal', 'moreAboutCriForm', true)">

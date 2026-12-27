@@ -29,7 +29,7 @@ class ContactSubmissionAutoReply extends Mailable
     public function getEnvelope(): Envelope
     {
         return new Envelope(
-            subject: 'We have received your inquiry - CRI',
+            subject: 'We have received your inquiry - ' . config('app.name', 'Adox Global'),
         );
     }
 

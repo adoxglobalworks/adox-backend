@@ -53,7 +53,7 @@
                         <div class="col-md-6 form-group">
                             <label for="email_address">Email Address</label>
                             <input type="email" name="email_address" id="email_address" class="form-control @error('email_address') is-invalid @enderror" 
-                                   value="{{ old('email_address', $info->email_address ?? '') }}" placeholder="e.g. info@crisecure.com">
+                                   value="{{ old('email_address', $info->email_address ?? '') }}" placeholder="e.g. hello@adox.in">
                             @error('email_address')
                                 <span class="invalid-feedback">{{ $message }}</span>
                             @enderror
@@ -61,7 +61,7 @@
                         <div class="col-md-6 form-group">
                             <label for="support_email">Support Email Address</label>
                             <input type="email" name="support_email" id="support_email" class="form-control @error('support_email') is-invalid @enderror" 
-                                   value="{{ old('support_email', $info->support_email ?? '') }}" placeholder="e.g. support@crisecure.com">
+                                   value="{{ old('support_email', $info->support_email ?? '') }}" placeholder="e.g. support@adox.in">
                             @error('support_email')
                                 <span class="invalid-feedback">{{ $message }}</span>
                             @enderror

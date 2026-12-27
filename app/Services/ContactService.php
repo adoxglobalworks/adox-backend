@@ -216,7 +216,7 @@ class ContactService
             $submission->load(['inquiryType', 'country', 'industry', 'annualRevenue', 'employeeRange']);
 
             // Send notification to Admin
-            $adminEmail = config('mail.from.address', 'info@crisecure.com');
+            $adminEmail = config('mail.from.address', 'hello@adox.in');
             try {
                 Mail::to($adminEmail)->send(new ContactSubmissionReceived($submission));
             } catch (\Exception $e) {

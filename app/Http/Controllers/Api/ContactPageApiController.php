@@ -63,7 +63,8 @@ class ContactPageApiController extends Controller
                 ];
             }
 
-            $cardsSection = $page->sections->firstWhere('section_key', 'more_about_cri');
+            $cardsSection = $page->sections->firstWhere('section_key', 'more_about_adox')
+                ?? $page->sections->firstWhere('section_key', 'more_about_cri');
             if ($cardsSection) {
                 foreach ($cardsSection->items as $item) {
                     $cards[] = [
@@ -89,6 +90,7 @@ class ContactPageApiController extends Controller
                 'inquiry_types'       => ContactInquiryTypeResource::collection($inquiryTypes),
                 'resources'           => ContactResourceResource::collection($resources),
                 'contact_information' => $contactInfo ? new ContactInformationResource($contactInfo) : (object)[],
+                'more_about_adox'     => $cards,
                 'more_about_cri'      => $cards,
                 'cta'                 => $cta
             ]

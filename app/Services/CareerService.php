@@ -258,7 +258,7 @@ class CareerService
             $application = CareerApplication::create($data);
 
             // Send notification email to company admin
-            $adminEmail = config('mail.from.address', 'careers@cri-insurance.com');
+            $adminEmail = config('mail.from.address', 'careers@adox.in');
             try {
                 Mail::to($adminEmail)->send(new CareerApplicationReceived($application));
             } catch (\Exception $e) {

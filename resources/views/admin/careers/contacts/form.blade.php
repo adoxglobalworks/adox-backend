@@ -42,7 +42,7 @@
                         <div class="col-md-6 form-group">
                             <label for="email">Office Email</label>
                             <input type="email" name="email" id="email" class="form-control @error('email') is-invalid @enderror" 
-                                   value="{{ old('email', $contact->email ?? '') }}" placeholder="e.g. dubai@cri-insurance.com">
+                                   value="{{ old('email', $contact->email ?? '') }}" placeholder="e.g. careers@adox.in">
                             @error('email')
                                 <span class="invalid-feedback">{{ $message }}</span>
                             @enderror

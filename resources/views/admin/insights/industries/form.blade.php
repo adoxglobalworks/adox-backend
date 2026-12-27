@@ -315,7 +315,7 @@
                                         <div class="col-md-6">
                                             <div class="form-group">
                                                 <label for="solutions-title">Section Title</label>
-                                                <input type="text" id="solutions-title" class="form-control" placeholder="e.g. How Cri Can Help?">
+                                                <input type="text" id="solutions-title" class="form-control" placeholder="e.g. How Adox Can Help?">
                                             </div>
                                         </div>
                                         <div class="col-md-6">

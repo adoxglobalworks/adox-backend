@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign In — CRI Admin Portal</title>
+    <title>Sign In — {{ config('app.name', 'Adox Global') }} Admin Portal</title>
 
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -14,9 +14,9 @@
 
     <style>
         body {
-            background-color: #f3f4f6;
+            background: linear-gradient(135deg, #f6f7fb 0%, #eef2ff 50%, #f5f3ff 100%);
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            color: #212529;
+            color: #0c1222;
             min-height: 100vh;
             display: flex;
             align-items: center;
@@ -27,9 +27,9 @@
             width: 100%;
             max-width: 400px;
             background: #ffffff;
-            border: 1px solid #dee2e6;
-            border-radius: 6px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e8ebf2;
+            border-radius: 12px;
+            box-shadow: 0 12px 32px rgba(17, 24, 52, 0.08);
         }
 
         .brand-logo {
@@ -41,47 +41,46 @@
         }
 
         .btn-navy {
-            background-color: #0b1f3a;
-            border-color: #0b1f3a;
+            background: linear-gradient(90deg, #3067ff 0%, #7968e8 100%);
+            border: none;
             color: #ffffff;
         }
 
         .btn-navy:hover,
         .btn-navy:focus {
-            background-color: #051224;
-            border-color: #051224;
+            background: linear-gradient(90deg, #2054e2 0%, #6552e0 100%);
             color: #ffffff;
         }
 
         .text-navy {
-            color: #0b1f3a;
+            color: #0c1222;
         }
 
         .text-gold {
-            color: #c9a84c;
+            color: #3067ff;
         }
 
         .border-gold {
-            border-color: #c9a84c !important;
+            border-color: #3067ff !important;
         }
 
         .form-control:focus {
-            border-color: #c9a84c;
-            box-shadow: 0 0 0 0.25rem rgba(201, 168, 76, 0.15);
+            border-color: #3067ff;
+            box-shadow: 0 0 0 0.25rem rgba(48, 103, 255, 0.15);
         }
 
         .form-check-input:checked {
-            background-color: #0b1f3a;
-            border-color: #0b1f3a;
+            background-color: #3067ff;
+            border-color: #3067ff;
         }
 
         .forgot-link {
-            color: #c9a84c;
+            color: #3067ff;
             transition: color 0.15s ease-in-out;
         }
 
         .forgot-link:hover {
-            color: #0b1f3a;
+            color: #2054e2;
         }
     </style>
 </head>
@@ -95,7 +94,7 @@
         <div class="text-center">
             <img
                 src="{{ asset('assets-admin/logo_colour.png') }}"
-                alt="{{ config('app.name', 'CRI') }}"
+                alt="{{ config('app.name', 'Adox Global') }}"
                 class="brand-logo mb-2"
             >
         </div>
@@ -125,7 +124,7 @@
                     required
                     autofocus
                     autocomplete="email"
-                    placeholder="name@cri.ae"
+                    placeholder="name@adox.in"
                     class="form-control form-control-sm @error('email') is-invalid @enderror"
                 >
 
@@ -228,7 +227,7 @@
                 class="text-muted small mb-0"
                 style="font-size: 0.72rem;"
             >
-                © {{ date('Y') }} Crossroads Insurance Brokers LLC. All rights reserved.
+                © {{ date('Y') }} Adox Global Pvt Ltd. All rights reserved.
             </p>
         </div>
 

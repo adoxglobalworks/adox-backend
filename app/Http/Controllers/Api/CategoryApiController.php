@@ -15,7 +15,10 @@ class CategoryApiController extends Controller
      */
     public function index(): JsonResponse
     {
-        $categories = InsightCategory::active()->orderBy('sort_order')->get();
+        $categories = InsightCategory::active()
+            ->withCount(['insights as posts_count' => fn ($q) => $q->published()])
+            ->orderBy('sort_order')
+            ->get();
 
         return response()->json([
             'status' => 'success',
