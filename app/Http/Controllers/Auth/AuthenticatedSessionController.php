@@ -26,6 +26,24 @@ class AuthenticatedSessionController extends Controller
     {
         $request->authenticate();
 
+        $user = $request->user();
+
+        if ($user && $user->hasTwoFactorEnabled()) {
+            $remember = $request->boolean('remember');
+            $intended = $request->session()->pull('url.intended', route('admin.admin.dahboard', absolute: false));
+
+            Auth::guard('web')->logout();
+
+            $request->session()->regenerate();
+            $request->session()->put([
+                '2fa:user:id'  => $user->id,
+                '2fa:remember' => $remember,
+                '2fa:intended' => $intended,
+            ]);
+
+            return redirect()->route('two-factor.challenge');
+        }
+
         $request->session()->regenerate();
 
         return redirect()->intended(route('admin.admin.dahboard', absolute: false));

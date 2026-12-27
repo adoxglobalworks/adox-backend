@@ -1,7 +1,7 @@
 <aside class="main-sidebar sidebar-dark-primary elevation-4">
     <!-- Brand Logo -->
     <a href="{{ url('admin') }}" class="brand-link px-3">
-        <img src="{{ asset('assets-admin/logo_white.svg') }}" alt="{{ config('app.name', 'Adox Global') }}" style="max-height: 36px; width: auto; max-width: 140px; vertical-align: middle;">
+        <img src="{{ asset('assets-admin/logo_white.png') }}" alt="{{ config('app.name', 'Adox Global') }}" style="max-height: 36px; width: auto; max-width: 140px; vertical-align: middle;">
     </a>
 
     <!-- Sidebar -->
@@ -151,6 +151,14 @@
 
           <!-- Divider -->
           <li class="nav-header">ACCOUNT</li>
+
+          <!-- Two-Factor Auth -->
+          <li class="nav-item">
+            <a href="{{ route('admin.two-factor.show') }}" class="nav-link {{ request()->is('admin/two-factor*') ? 'active' : '' }}">
+              <i class="nav-icon fas fa-shield-alt"></i>
+              <p>Two-Factor Auth</p>
+            </a>
+          </li>
 
           <!-- Logout -->
           <li class="nav-item">

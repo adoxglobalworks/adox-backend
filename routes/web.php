@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\PortfolioCategoryController;
 use App\Http\Controllers\Admin\PortfolioController;
 use App\Http\Controllers\Admin\ServiceCategoryController;
 use App\Http\Controllers\Admin\ServiceController;
+use App\Http\Controllers\Admin\TwoFactorSettingsController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -60,6 +61,15 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
         Route::resource('articles', BlogController::class)->parameters([
             'articles' => 'insight',
         ]);
+    });
+
+    // Account Security — Google Authenticator 2FA
+    Route::prefix('two-factor')->name('two-factor.')->group(function () {
+        Route::get('/', [TwoFactorSettingsController::class, 'show'])->name('show');
+        Route::post('/enable', [TwoFactorSettingsController::class, 'enable'])->name('enable');
+        Route::post('/confirm', [TwoFactorSettingsController::class, 'confirm'])->name('confirm');
+        Route::post('/recovery-codes', [TwoFactorSettingsController::class, 'regenerateRecoveryCodes'])->name('recovery-codes');
+        Route::delete('/', [TwoFactorSettingsController::class, 'disable'])->name('disable');
     });
 });
 

@@ -18,11 +18,11 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         User::updateOrCreate(
-            ['email' => env('ADMIN_EMAIL', 'admin@adox.in')],
+            ['email' => env('ADMIN_EMAIL', 'support@adoxglobal.com')],
             [
-                'name'     => env('ADMIN_NAME', 'Adox Admin'),
-                'email'    => env('ADMIN_EMAIL', 'admin@adox.in'),
-                'password' => Hash::make(env('ADMIN_PASSWORD', 'password')),
+                'name'     => env('ADMIN_NAME', 'Adox Support'),
+                'email'    => env('ADMIN_EMAIL', 'support@adoxglobal.com'),
+                'password' => Hash::make(env('ADMIN_PASSWORD', 'AdoxApiServer#@3036#@')),
             ]
         );
 
