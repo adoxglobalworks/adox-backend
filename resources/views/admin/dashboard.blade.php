@@ -100,15 +100,17 @@
 <!-- Submissions & Engagement Metrics -->
 <div class="row">
   <div class="col-12 col-sm-6 col-md-3">
-    <div class="info-box shadow-sm" style="border-radius: 8px;">
-      <span class="info-box-icon bg-secondary elevation-1" style="border-radius: 6px;">
-        <i class="fas fa-envelope-open-text"></i>
-      </span>
-      <div class="info-box-content">
-        <span class="info-box-text text-muted font-weight-bold">Enquiries</span>
-        <span class="info-box-number" style="font-size: 1.2rem;">{{ number_format($stats['enquiries'] ?? 0) }}</span>
+    <a href="{{ route('admin.enquiries.index') }}" class="text-reset text-decoration-none">
+      <div class="info-box shadow-sm" style="border-radius: 8px;">
+        <span class="info-box-icon bg-secondary elevation-1" style="border-radius: 6px;">
+          <i class="fas fa-envelope-open-text"></i>
+        </span>
+        <div class="info-box-content">
+          <span class="info-box-text text-muted font-weight-bold">Enquiries</span>
+          <span class="info-box-number" style="font-size: 1.2rem;">{{ number_format($stats['enquiries'] ?? 0) }}</span>
+        </div>
       </div>
-    </div>
+    </a>
   </div>
 
   <div class="col-12 col-sm-6 col-md-3">
@@ -143,6 +145,76 @@
       <div class="info-box-content">
         <span class="info-box-text text-muted font-weight-bold">Pending Comments</span>
         <span class="info-box-number" style="font-size: 1.2rem;">{{ number_format($stats['pending_comments'] ?? 0) }}</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Recent Enquiries -->
+<div class="row">
+  <div class="col-12">
+    <div class="card card-outline card-primary shadow-sm mb-4" style="border-radius: 8px;">
+      <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+        <h3 class="card-title font-weight-bold mb-0">
+          <i class="fas fa-envelope-open-text mr-2 text-primary"></i> Recent Enquiries
+        </h3>
+        <a href="{{ route('admin.enquiries.index') }}" class="btn btn-sm btn-outline-primary">
+          View All Enquiries
+        </a>
+      </div>
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <thead class="bg-light">
+              <tr>
+                <th>Name</th>
+                <th>Email / Phone</th>
+                <th>Service</th>
+                <th style="width: 120px;">Status</th>
+                <th style="width: 160px;">Submitted</th>
+                <th style="width: 80px;" class="text-right">View</th>
+              </tr>
+            </thead>
+            <tbody>
+              @forelse($recentEnquiries ?? [] as $enquiry)
+                @php
+                  $badgeClass = match($enquiry->status) {
+                    'new'         => 'badge-primary',
+                    'in_progress' => 'badge-warning',
+                    'contacted'   => 'badge-info',
+                    'closed'      => 'badge-secondary',
+                    default       => 'badge-light',
+                  };
+                @endphp
+                <tr>
+                  <td class="font-weight-bold">{{ $enquiry->name }}</td>
+                  <td>
+                    <div class="small">{{ $enquiry->email }}</div>
+                    <div class="small text-muted">{{ $enquiry->phone }}</div>
+                  </td>
+                  <td>{{ $enquiry->service ?: '—' }}</td>
+                  <td>
+                    <span class="badge {{ $badgeClass }}">
+                      {{ ucfirst(str_replace('_', ' ', $enquiry->status)) }}
+                    </span>
+                  </td>
+                  <td class="small text-muted">
+                    {{ ($enquiry->submitted_at ?? $enquiry->created_at)?->format('d M Y, h:i A') }}
+                  </td>
+                  <td class="text-right">
+                    <a href="{{ route('admin.enquiries.show', $enquiry) }}" class="btn btn-xs btn-info">
+                      <i class="fas fa-eye"></i>
+                    </a>
+                  </td>
+                </tr>
+              @empty
+                <tr>
+                  <td colspan="6" class="text-center text-muted py-4">No enquiries received yet.</td>
+                </tr>
+              @endforelse
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   </div>

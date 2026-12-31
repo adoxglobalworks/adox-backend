@@ -33,9 +33,14 @@ class DashboardController extends BaseController
             'pending_comments' => Schema::hasTable('blog_comments') ? BlogComment::where('status', 'pending')->count() : 0,
         ];
 
+        $recentEnquiries = Schema::hasTable('enquiries')
+            ? Enquiry::query()->orderByDesc('submitted_at')->orderByDesc('created_at')->limit(5)->get()
+            : collect();
+
         return view('admin.dashboard', [
-            'user'  => auth()->user(),
-            'stats' => $stats,
+            'user'            => auth()->user(),
+            'stats'           => $stats,
+            'recentEnquiries' => $recentEnquiries,
         ]);
     }
 }

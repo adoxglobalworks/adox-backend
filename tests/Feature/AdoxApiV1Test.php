@@ -308,6 +308,58 @@ class AdoxApiV1Test extends TestCase
         $this->getJson('/api/v1/news')->assertNotFound();
     }
 
+    public function test_admin_can_view_and_manage_enquiries_and_dashboard_lists_them(): void
+    {
+        $admin = \App\Models\User::factory()->create();
+        $enquiry = Enquiry::create([
+            'name'         => 'Neha Menon',
+            'email'        => 'neha@example.com',
+            'phone'        => '+91 98765 11111',
+            'service'      => 'Social Media Marketing',
+            'message'      => 'Interested in a monthly retainer.',
+            'source_page'  => '/contact',
+            'status'       => 'new',
+            'submitted_at' => now(),
+        ]);
+
+        // Dashboard shows Recent Enquiries + sidebar link
+        $this->actingAs($admin)
+            ->get('/admin')
+            ->assertOk()
+            ->assertSee('Recent Enquiries')
+            ->assertSee('Neha Menon')
+            ->assertSee(route('admin.enquiries.index'), false);
+
+        // Index page & search/status filter
+        $this->actingAs($admin)
+            ->get(route('admin.enquiries.index', ['status' => 'new', 'search' => 'Neha']))
+            ->assertOk()
+            ->assertSee('neha@example.com');
+
+        // Show page
+        $this->actingAs($admin)
+            ->get(route('admin.enquiries.show', $enquiry))
+            ->assertOk()
+            ->assertSee('Interested in a monthly retainer.');
+
+        // Update status
+        $this->actingAs($admin)
+            ->patch(route('admin.enquiries.status.update', $enquiry), ['status' => 'contacted'])
+            ->assertRedirect();
+
+        $this->assertDatabaseHas('enquiries', [
+            'id'     => $enquiry->id,
+            'status' => 'contacted',
+        ]);
+
+        // Delete enquiry
+        $this->actingAs($admin)
+            ->delete(route('admin.enquiries.destroy', $enquiry))
+            ->assertRedirect(route('admin.enquiries.index'));
+
+        $this->assertSame(0, Enquiry::count());
+    }
+
     public function test_versioned_content_endpoints_are_accessible(): void
     {
         $this->getJson('/api/v1/services')->assertOk();

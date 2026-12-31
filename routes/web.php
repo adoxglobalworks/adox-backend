@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\ApplicationController;
 use App\Http\Controllers\Admin\CategoryController as CareerCategoryController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\EnquiryController;
 use App\Http\Controllers\Admin\Insights\CategoryController as BlogCategoryController;
 use App\Http\Controllers\Admin\Insights\InsightController as BlogController;
 use App\Http\Controllers\Admin\Insights\TagController as BlogTagController;
@@ -62,6 +63,12 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
             'articles' => 'insight',
         ]);
     });
+
+    // Enquiries Management (/api/v1/enquiries)
+    Route::get('enquiries', [EnquiryController::class, 'index'])->name('enquiries.index');
+    Route::get('enquiries/{enquiry}', [EnquiryController::class, 'show'])->name('enquiries.show');
+    Route::patch('enquiries/{enquiry}/status', [EnquiryController::class, 'updateStatus'])->name('enquiries.status.update');
+    Route::delete('enquiries/{enquiry}', [EnquiryController::class, 'destroy'])->name('enquiries.destroy');
 
     // Account Security — Google Authenticator 2FA
     Route::prefix('two-factor')->name('two-factor.')->group(function () {

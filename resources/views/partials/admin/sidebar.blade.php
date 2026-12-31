@@ -149,6 +149,25 @@
             </ul>
           </li>
 
+          <!-- Submissions -->
+          <li class="nav-header">SUBMISSIONS</li>
+          @php
+            $newEnquiriesCount = \Illuminate\Support\Facades\Schema::hasTable('enquiries')
+              ? \App\Models\Enquiry::where('status', 'new')->count()
+              : 0;
+          @endphp
+          <li class="nav-item">
+            <a href="{{ route('admin.enquiries.index') }}" class="nav-link {{ request()->is('admin/enquiries*') ? 'active' : '' }}">
+              <i class="nav-icon fas fa-envelope-open-text"></i>
+              <p>
+                Enquiries
+                @if($newEnquiriesCount > 0)
+                  <span class="right badge badge-primary">{{ $newEnquiriesCount }}</span>
+                @endif
+              </p>
+            </a>
+          </li>
+
           <!-- Divider -->
           <li class="nav-header">ACCOUNT</li>
 
